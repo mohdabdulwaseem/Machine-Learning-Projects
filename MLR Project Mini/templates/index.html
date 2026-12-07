@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vihara Tech | House Price Prediction</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff3ed, #ffffff, #ffe9df);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 15px;
+            color: #222;
+        }
+
+        .main-card {
+            width: 100%;
+            max-width: 850px;
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(100, 20, 0, 0.14);
+            border: 1px solid #ffe1d6;
+            position: relative;
+        }
+
+        .main-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 7px;
+            border-radius: 25px 25px 0 0;
+            background: linear-gradient(90deg, #a80000, #ff4500, #ff7900);
+        }
+
+        .brand {
+            text-align: center;
+        }
+
+        .brand h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 48px;
+            letter-spacing: 2px;
+            color: #b00000;
+        }
+
+        .brand h1 span {
+            color: #ff4500;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin: 8px 0 22px;
+        }
+
+        .badge {
+            width: fit-content;
+            margin: 0 auto 25px;
+            padding: 8px 18px;
+            border-radius: 50px;
+            background: #fff0ea;
+            color: #c00000;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .form-box {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        .form-title {
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .form-title span {
+            color: #ff4500;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+        }
+
+        input, select {
+            width: 100%;
+            height: 52px;
+            padding: 12px 15px 12px 45px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            background: #fafafa;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            background: white;
+            border-color: #ff4500;
+            box-shadow: 0 0 0 4px rgba(255, 69, 0, 0.08);
+        }
+
+        .predict-btn {
+            width: 100%;
+            margin-top: 28px;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #a80000, #ff4500, #ff7300);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .predict-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255, 69, 0, 0.25);
+        }
+
+        .prediction {
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #a80000, #ff4500, #ff7000);
+            color: white;
+            text-align: center;
+        }
+
+        .prediction-label {
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .prediction-value {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .error-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #ffe5e5;
+            color: #b00000;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .project-info {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+        }
+
+        .project-info h2 {
+            font-family: 'Anton', sans-serif;
+            font-size: 27px;
+            color: #b00000;
+        }
+
+        .project-info h2 span {
+            color: #ff4500;
+        }
+
+        .project-info p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .footer strong {
+            color: #b00000;
+        }
+
+        @media(max-width: 600px) {
+            .main-card {
+                padding: 30px 18px;
+            }
+
+            .brand h1 {
+                font-size: 36px;
+            }
+
+            .form-box {
+                padding: 20px 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .prediction-value {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-card">
+
+    <!-- Header -->
+    <div class="brand">
+        <h1>VIHARA <span>TECH</span></h1>
+    </div>
+
+    <div class="tagline">
+        Machine Learning | Data Science | Artificial Intelligence
+    </div>
+
+    <div class="badge">
+        MULTIPLE LINEAR REGRESSION PROJECT
+    </div>
+
+    <!-- Prediction Form -->
+    <div class="form-box">
+
+        <div class="form-title">
+            🏠 House Price <span>Prediction System</span>
+        </div>
+
+        <form action="/predict" method="POST">
+
+            <div class="form-grid">
+
+                <!-- Bedrooms -->
+                <div class="input-group">
+                    <label for="bedrooms">Bedrooms</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🛏️</span>
+                        <input type="number"
+                               id="bedrooms"
+                               name="bedrooms"
+                               placeholder="Enter bedrooms"
+                               min="0"
+                               step="1"
+                               required>
+                    </div>
+                </div>
+
+                <!-- Bathrooms -->
+                <div class="input-group">
+                    <label for="bathrooms">Bathrooms</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🚿</span>
+                        <input type="number"
+                               id="bathrooms"
+                               name="bathrooms"
+                               placeholder="Enter bathrooms"
+                               min="0"
+                               step="any"
+                               required>
+                    </div>
+                </div>
+
+                <!-- Sqft Living -->
+                <div class="input-group">
+                    <label for="sqft_living">Sqft Living</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🏠</span>
+                        <input type="number"
+                               id="sqft_living"
+                               name="sqft_living"
+                               placeholder="Enter living area"
+                               min="0"
+                               step="any"
+                               required>
+                    </div>
+                </div>
+
+                <!-- Sqft Lot -->
+                <div class="input-group">
+                    <label for="sqft_lot">Sqft Lot</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📐</span>
+                        <input type="number"
+                               id="sqft_lot"
+                               name="sqft_lot"
+                               placeholder="Enter lot area"
+                               min="0"
+                               step="any"
+                               required>
+                    </div>
+                </div>
+
+                <!-- Floors -->
+                <div class="input-group">
+                    <label for="floors">Floors</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🏢</span>
+                        <input type="number"
+                               id="floors"
+                               name="floors"
+                               placeholder="Enter floors"
+                               min="0"
+                               step="0.5"
+                               required>
+                    </div>
+                </div>
+
+                <!-- Waterfront -->
+                <div class="input-group">
+                    <label for="waterfront">Waterfront</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🌊</span>
+                        <select id="waterfront"
+                                name="waterfront"
+                                required>
+                            <option value="" disabled selected>
+                                Select waterfront
+                            </option>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- View -->
+                <div class="input-group">
+                    <label for="view">View</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👁️</span>
+                        <select id="view" name="view" required>
+                            <option value="" disabled selected>
+                                Select view
+                            </option>
+                            <option value="0">0 - No View</option>
+                            <option value="1">1 - Poor</option>
+                            <option value="2">2 - Average</option>
+                            <option value="3">3 - Good</option>
+                            <option value="4">4 - Excellent</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Condition -->
+                <div class="input-group">
+                    <label for="condition">Condition</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">⭐</span>
+                        <select id="condition"
+                                name="condition"
+                                required>
+                            <option value="" disabled selected>
+                                Select condition
+                            </option>
+                            <option value="1">1 - Poor</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="3">3 - Average</option>
+                            <option value="4">4 - Good</option>
+                            <option value="5">5 - Excellent</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Predict Button -->
+            <button type="submit" class="predict-btn">
+                🚀 Predict House Price
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Prediction Result -->
+    {% if prediction_text %}
+    <div class="prediction">
+        <div class="prediction-label">
+            PREDICTED HOUSE PRICE
+        </div>
+
+        <div class="prediction-value">
+            {{ prediction_text }}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Error Message -->
+    {% if error_text %}
+    <div class="error-message">
+        <strong>Prediction Error:</strong> {{ error_text }}
+    </div>
+    {% endif %}
+
+    <!-- Project Footer -->
+    <div class="project-info">
+        <h2>Project By <span>Abdul Waseem</span></h2>
+        <p>Data Scientist & NLP Engineer</p>
+    </div>
+
+    <div class="footer">
+        © 2026 <strong>Vihara Tech</strong> |
+        Machine Learning Project
+    </div>
+
+</div>
+
+</body>
+</html>
